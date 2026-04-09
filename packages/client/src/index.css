@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-felt-900 text-white min-h-screen font-sans;
+  }
+}
+
+@layer components {
+  .card {
+    @apply relative flex flex-col items-center justify-between
+           w-14 h-20 rounded-lg border-2 border-white/20
+           bg-white text-gray-900 font-bold text-sm
+           select-none cursor-pointer
+           shadow-md transition-all duration-150;
+  }
+
+  .card:hover:not(.card--disabled) {
+    @apply -translate-y-2 shadow-lg border-yellow-400;
+  }
+
+  .card--selected {
+    @apply -translate-y-3 border-yellow-400 shadow-yellow-400/50 shadow-lg ring-2 ring-yellow-400;
+  }
+
+  .card--disabled {
+    @apply opacity-50 cursor-default;
+  }
+
+  .btn {
+    @apply px-5 py-2.5 rounded-lg font-semibold transition-colors duration-150 focus:outline-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-yellow-500 hover:bg-yellow-400 text-gray-900;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white/10 hover:bg-white/20 text-white border border-white/20;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 hover:bg-red-500 text-white;
+  }
+}
